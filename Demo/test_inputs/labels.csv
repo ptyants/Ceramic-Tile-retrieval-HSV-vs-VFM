@@ -1,0 +1,6 @@
+filename,dataset,query_index,identity,uid
+01_gach_caro_chequered.jpg,dtd,59,chequered,dtd_3431
+02_gach_ranh_lat_grooved.jpg,dtd,270,grooved,dtd_770
+03_gach_nut_cracked.jpg,dtd,120,cracked,dtd_3548
+04_gach_duc_lo_perforated.jpg,dtd,313,perforated,dtd_1626
+05_vat_lieu_ban_cork_kth.jpg,kth_tips2b,96,cork/sample_d,kth_tips2b_1667

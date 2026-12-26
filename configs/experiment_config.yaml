@@ -48,30 +48,6 @@ datasets:
     identity_col: "sample_id"
     stratify_col: "material"
 
-  deepfashion_inshop:
-    enabled: true
-    source: "huggingface"
-    repo_id: "Marqo/deepfashion-inshop"
-    domain: "fashion_textile"
-    display_name: "DeepFashion In-Shop"
-    identity_col: "item_ID"
-    identity_regex: "^(.+_id_\\d+_\\d+)_"
-    image_col: "image"
-    splits_to_combine: ["data"]
-    stratify_col: "category2"
-
-  products10k:
-    enabled: true
-    source: "huggingface"
-    repo_id: "nyris/products10k-v1"
-    domain: "retail_packaging"
-    display_name: "Products-10K"
-    identity_col: "sku"
-    image_col: "image"
-    pilot_data_files: ["data/train-00000-of-00030.parquet"]
-    splits_to_combine: ["train", "test"]
-    stratify_col: null
-
 features:
   hsv:
     image_size: [256, 256]

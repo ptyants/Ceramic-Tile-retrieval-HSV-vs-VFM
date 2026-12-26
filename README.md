@@ -12,6 +12,7 @@ Hệ thống thực nghiệm **Content-Based Image Retrieval (CBIR)** đối chi
 Có thể sửa lại config để phù hợp với cấu hình máy trong file `configs/experiment_config.yaml`
 - `configs/experiment_config.yaml`: Cấu hình đầy đủ (`run_mode: "full"`, cache HF, splits, hyperparameters, robustness, efficiency).
 - `src/`: Thư viện Python (`config.py`, `datasets.py`, `features.py`, `metrics.py`, `retrieval.py`, `robustness.py`, `efficiency.py`, `pipeline.py`, `query_demo.py`, `export_tile_tables.py`).
+- `Demo/`: Giao diện web tương tác Streamlit (`app.py`), bộ `5` ảnh mẫu đầu vào từ tập Test (`test_inputs/` + `labels.csv`) và video quay màn hình thao tác thực tế (`demo_gachmen_cbir.mp4`).
 - `notebooks/CBIR_HSV_CLIP_DINOv2_Pipeline.ipynb`: Notebook điều khiển toàn bộ quy trình Train → Val → Test → Robustness → Efficiency.
 - `outputs/full/`: Các tệp CSV và JSON kết quả chính (`test_results.csv`, `val_results.csv`, `robustness_results.csv`, `efficiency_results.csv`, `hsv_calibration.csv`, `hsv_comparehist_test.csv`, `tile_proxy_normal_vs_hard.csv`, `experiment_report.json`).
 - `tests/test_pipeline.py`: Bộ kiểm thử đơn vị (`pytest`).
@@ -39,4 +40,7 @@ python -m src.export_tile_tables
 
 # 5. Minh họa truy vấn 1 ảnh -> Top-5 ảnh giống nhất kèm độ tương đồng & khoảng cách
 python -m src.query_demo --dataset dtd --query-index 39 --top-k 5
+
+# 6. Chạy giao diện web tương tác Streamlit Demo (truy vấn trực tiếp 5 ảnh mẫu hoặc tải ảnh mới)
+streamlit run Demo/app.py
 ```
