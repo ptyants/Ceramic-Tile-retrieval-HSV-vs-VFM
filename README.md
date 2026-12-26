@@ -1,6 +1,6 @@
 # CBIR Benchmark: HSV vs. CLIP vs. DINOv2 (Đề tài 1a – Truy xuất mẫu gạch men / bề mặt)
 
-Hệ thống thực nghiệm **Content-Based Image Retrieval (CBIR)** đối chiếu lược đồ màu **HSV (`cv2.compareHist`)** với đặc trưng mô hình nền đóng băng (**CLIP ViT-B/32**, **DINOv2 ViT-B/14**) và cấu hình kết hợp muộn (*late fusion*), phục vụ tiểu luận [ResearchTieuLuanGachMen.docx](ResearchTieuLuanGachMen.docx).
+Hệ thống thực nghiệm **Content-Based Image Retrieval (CBIR)** đối chiếu lược đồ màu **HSV (`cv2.compareHist`)** với đặc trưng mô hình nền đóng băng (**CLIP ViT-B/32**, **DINOv2 ViT-B/14**) và cấu hình kết hợp muộn (*late fusion*), phục vụ tiểu luận môn học hệ thống thị giác máy tính.
 
 ## 1. Môi trường và phiên bản thư viện kiểm chứng
 - **Python**: `3.11.9` (`.venv`)
@@ -9,6 +9,7 @@ Hệ thống thực nghiệm **Content-Based Image Retrieval (CBIR)** đối chi
 - **Tìm kiếm & Xử lý ảnh**: `faiss-cpu 1.16.1`, `numpy 2.4.6`, `scikit-learn 1.9.1`, `scikit-image >= 0.22.0`, `Pillow >= 10.2.0`
 
 ## 2. Cấu trúc thư mục
+Có thể sửa lại config để phù hợp với cấu hình máy trong file `configs/experiment_config.yaml`
 - `configs/experiment_config.yaml`: Cấu hình đầy đủ (`run_mode: "full"`, cache HF, splits, hyperparameters, robustness, efficiency).
 - `src/`: Thư viện Python (`config.py`, `datasets.py`, `features.py`, `metrics.py`, `retrieval.py`, `robustness.py`, `efficiency.py`, `pipeline.py`, `query_demo.py`, `export_tile_tables.py`).
 - `notebooks/CBIR_HSV_CLIP_DINOv2_Pipeline.ipynb`: Notebook điều khiển toàn bộ quy trình Train → Val → Test → Robustness → Efficiency.
