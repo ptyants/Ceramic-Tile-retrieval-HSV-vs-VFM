@@ -1,0 +1,33 @@
+method,dim,extract_ms_per_img,query_latency_ms,indexing_ms,index_backend,storage_per_1k_MB,gallery_storage_KB,peak_ram_MB,model_vram_MB,peak_vram_MB,dataset
+M1_HSV_Global,1152,1.689,0.043,0.025,NumPy,4.395,252.0,0.86,0.0,0.0,dtd
+M2_HSV_Spatial,4608,1.55,0.164,0.109,NumPy,17.578,1008.0,1.73,0.0,0.0,dtd
+M3_LBP,18,15.339,0.016,0.007,NumPy,0.069,3.94,2.7,0.0,0.0,dtd
+M4_CLIP_ViTB32,512,5.574,0.009,30.344,FAISS IndexFlatIP,1.953,112.0,2.23,335.12,433.31,dtd
+M5_DINOv2_ViTB14,768,12.448,0.01,0.073,FAISS IndexFlatIP,2.93,168.0,2.23,330.28,661.97,dtd
+M5b_DINOv2_MeanPatch,768,11.993,0.007,0.052,FAISS IndexFlatIP,2.93,168.0,2.23,330.28,661.97,dtd
+M6_HSV_CLIP,1664,7.264,0.052,30.369,Score Fusion,6.348,364.0,,,,dtd
+M7_HSV_DINOv2,1920,14.137,0.053,0.098,Score Fusion,7.324,420.0,,,,dtd
+M1_HSV_Global,1152,0.733,0.041,0.02,NumPy,4.395,252.0,0.85,0.0,0.0,kth_tips2b
+M2_HSV_Spatial,4608,0.776,0.147,0.091,NumPy,17.578,1008.0,1.73,0.0,0.0,kth_tips2b
+M3_LBP,18,15.403,0.015,0.007,NumPy,0.069,3.94,2.7,0.0,0.0,kth_tips2b
+M4_CLIP_ViTB32,512,2.862,0.006,0.047,FAISS IndexFlatIP,1.953,112.0,0.31,335.12,433.31,kth_tips2b
+M5_DINOv2_ViTB14,768,11.063,0.007,0.063,FAISS IndexFlatIP,2.93,168.0,0.39,330.28,661.97,kth_tips2b
+M5b_DINOv2_MeanPatch,768,10.719,0.014,0.068,FAISS IndexFlatIP,2.93,168.0,0.39,330.28,661.97,kth_tips2b
+M6_HSV_CLIP,1664,3.595,0.05,0.066,Score Fusion,6.348,364.0,,,,kth_tips2b
+M7_HSV_DINOv2,1920,11.796,0.055,0.082,Score Fusion,7.324,420.0,,,,kth_tips2b
+M1_HSV_Global,1152,0.766,0.028,0.017,NumPy,4.395,108.0,0.72,0.0,0.0,deepfashion_inshop
+M2_HSV_Spatial,4608,0.831,0.069,0.037,NumPy,17.578,432.0,1.2,0.0,0.0,deepfashion_inshop
+M3_LBP,18,14.62,0.015,0.007,NumPy,0.069,1.69,2.69,0.0,0.0,deepfashion_inshop
+M4_CLIP_ViTB32,512,2.85,0.004,0.034,FAISS IndexFlatIP,1.953,48.0,0.36,335.12,428.49,deepfashion_inshop
+M5_DINOv2_ViTB14,768,10.969,0.007,0.066,FAISS IndexFlatIP,2.93,72.0,0.39,330.28,637.78,deepfashion_inshop
+M5b_DINOv2_MeanPatch,768,11.088,0.006,0.049,FAISS IndexFlatIP,2.93,72.0,0.39,330.28,637.78,deepfashion_inshop
+M6_HSV_CLIP,1664,3.615,0.033,0.051,Score Fusion,6.348,156.0,,,,deepfashion_inshop
+M7_HSV_DINOv2,1920,11.735,0.035,0.084,Score Fusion,7.324,180.0,,,,deepfashion_inshop
+M1_HSV_Global,1152,2.899,0.035,0.019,NumPy,4.395,175.5,0.82,0.0,0.0,products10k
+M2_HSV_Spatial,4608,3.066,0.113,0.049,NumPy,17.578,702.0,1.58,0.0,0.0,products10k
+M3_LBP,18,16.223,0.016,0.008,NumPy,0.069,2.74,2.7,0.0,0.0,products10k
+M4_CLIP_ViTB32,512,12.408,0.006,0.051,FAISS IndexFlatIP,1.953,78.0,11.93,335.12,428.49,products10k
+M5_DINOv2_ViTB14,768,18.271,0.008,0.052,FAISS IndexFlatIP,2.93,117.0,11.96,330.28,637.78,products10k
+M5b_DINOv2_MeanPatch,768,17.734,0.007,0.053,FAISS IndexFlatIP,2.93,117.0,11.96,330.28,637.78,products10k
+M6_HSV_CLIP,1664,15.307,0.05,0.07,Score Fusion,6.348,253.5,,,,products10k
+M7_HSV_DINOv2,1920,21.17,0.052,0.071,Score Fusion,7.324,292.5,,,,products10k

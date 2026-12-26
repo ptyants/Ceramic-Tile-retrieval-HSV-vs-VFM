@@ -1,0 +1,277 @@
+<mxfile host="Electron" agent="Antigravity">
+  <diagram id="cbir-uml-activity" name="CBIR UML Pipeline">
+    <mxGraphModel dx="1178" dy="701" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="1104" width="1564" x="18" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frame_tab" parent="1" style="shape=card;whiteSpace=wrap;html=1;size=16;direction=west;flipH=1;flipV=1;fillColor=#E2E8F0;strokeColor=#0F172A;strokeWidth=1.5;align=left;spacingLeft=12;fontSize=12;fontStyle=1;fontColor=#0F172A;" value="CBIR Experimental Pipeline (HSV/LBP vs Frozen CLIP/DINOv2 &amp;amp; Late Fusion)" vertex="1">
+          <mxGeometry height="54" width="820" x="18" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=200;fillColor=#E2E8F0;swimlaneFillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.2;fontColor=#1E3A8A;fontSize=12;" value="&lt;b&gt;1. Data Ingestion &amp;amp;&lt;br&gt;Disjoint Splitting&lt;/b&gt;" vertex="1">
+          <mxGeometry height="255" width="1552" x="24" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="lane1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="220" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_start" parent="lane1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontColor=#334155;" value="Start" vertex="1">
+          <mxGeometry height="24" width="48" x="210" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="load_ds" parent="lane1" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Load Datasets &amp;amp; Config&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="235" x="282" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_dedup" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.6;fontColor=#7C2D12;fontStyle=1;fontSize=11;" value="Dedup?" vertex="1">
+          <mxGeometry height="74" width="88" x="561" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="md5_dedup" parent="lane1" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;MD5 Exact Dedup&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Clean RGB -&amp;gt; MD5 Hash&lt;br&gt;Drop Duplicate Images&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="215" x="742" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_mode" parent="lane1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.6;fontColor=#7C2D12;fontStyle=1;fontSize=11;" value="Mode?" vertex="1">
+          <mxGeometry height="74" width="88" x="999" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="disjoint_split" parent="lane1" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Disjoint ID Split&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;&amp;gt;=4 imgs/ID; seed=42&lt;br&gt;50% Train | 25% Val | 25% Test&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="255" x="1194" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="art_splits" parent="lane1" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.4;fontColor=#451A03;fontSize=11;" value="&lt;i&gt;Retrieval Splits&lt;/i&gt;&lt;br&gt;&lt;b&gt;Per-Split 30% Query / 70% Gallery&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Pilot: &amp;lt;=32 IDs (&amp;lt;=10 imgs) | Full: all IDs&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="332" x="1194" y="173" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane1" source="disjoint_split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#1E3A8A;exitX=1;exitY=0.5;entryX=0.91;entryY=-0.01;entryDx=0;entryDy=0;entryPerimeter=0;" target="art_splits" value="">
+          <mxGeometry relative="1" x="-0.0116" as="geometry">
+            <mxPoint x="1496" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=200;fillColor=#E2E8F0;swimlaneFillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.2;fontColor=#0F766E;fontSize=12;" value="&lt;b&gt;2. Parallel Feature&lt;br&gt;Extraction&lt;/b&gt;" vertex="1">
+          <mxGeometry height="263" width="1552" x="24" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="fork2" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="192" width="14" x="306" y="53" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_hc" parent="lane2" style="rounded=1;arcSize=10;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=10;" value="&lt;b&gt;&lt;font color=&quot;#0F766E&quot;&gt;Handcrafted Extractors (CPU)&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="918" x="383" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M1: HSV Global&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;256x256, 18x8x8 -&amp;gt; 1,152-D L1&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="270" x="398" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M2: HSV Spatial 2x2&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;4 grid cells -&amp;gt; 4,608-D L1&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="270" x="706" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M3: Uniform LBP&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Gray, P=16, R=2 -&amp;gt; 18-D L1&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="270" x="1014" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_deep" parent="lane2" style="rounded=1;arcSize=10;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=10;" value="&lt;b&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;Frozen Vision Foundation Models (GPU, no fine-tuning)&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="92" width="918" x="383" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M4: CLIP ViT-B/32&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;&amp;nbsp;512-D L2-norm&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="270" x="398" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M5: DINOv2 CLS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;768-D CLS, L2-norm&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="270" x="706" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="m5b" parent="lane2" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.3;fontSize=11;" value="&lt;b&gt;M5b: DINOv2 MeanPatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;768-D Patch, L2&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="270" x="1014" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="join2" parent="lane2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="192" width="14" x="1362" y="53" as="geometry" />
+        </mxCell>
+        <mxCell id="note_api" parent="lane2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontColor=#475569;" value="&lt;i&gt;Unified&lt;br&gt;FeatureExtractor&lt;br&gt;API (float32)&lt;br&gt;&amp;amp; HF Cache&lt;/i&gt;" vertex="1">
+          <mxGeometry height="100" width="145" x="1391" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=200;fillColor=#E2E8F0;swimlaneFillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.2;fontColor=#1D4ED8;fontSize=12;" value="&lt;b&gt;3. Calibration &amp;amp;&lt;br&gt;Fusion Tuning&lt;/b&gt;" vertex="1">
+          <mxGeometry height="262" width="1552" x="24" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_hsv" parent="lane3" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.6;fontColor=#7C2D12;fontStyle=1;fontSize=11;" value="HSV?" vertex="1">
+          <mxGeometry height="74" width="88" x="214" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="train_hsv" parent="lane3" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Train HSV Calibration&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Sweep Bins (8x4x4, 12x6x6, 18x8x8)&lt;br&gt;&amp;amp; 5 Hist Metrics -&amp;gt; Pick Best&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="280" x="446" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="val_norm" parent="lane3" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Val Score Normalization&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Fit z-score (mu, sigma) on Val&lt;br&gt;for Base (M1) &amp;amp; Deep (M4/M5)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="290" x="778" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="val_alpha" parent="lane3" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Val Alpha Grid Search&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;21 steps alpha in [0, 1]&lt;br&gt;Argmax Val mAP (M6, M7)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="240" x="1120" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="art_fusion" parent="lane3" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.4;fontColor=#451A03;fontSize=11;" value="&lt;i&gt;&amp;nbsp;Frozen Calibration &amp;amp; Fusion Spec&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Selected M1 + z-score (mu, sigma) + optimal alpha*&lt;/font&gt;" vertex="1">
+          <mxGeometry height="78" width="400" x="1120" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=200;fillColor=#E2E8F0;swimlaneFillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.2;fontColor=#334155;fontSize=12;" value="&lt;b&gt;4. Frozen Evaluation,&lt;br&gt;Robustness &amp;amp; Export&lt;/b&gt;" vertex="1">
+          <mxGeometry height="256" width="1552" x="24" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="test_index" parent="lane4" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Held-out Test Indexing&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;NumPy Hist + FAISS IndexFlatIP&lt;br&gt;Exact Search (M1..M5b, M6, M7)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="240" x="216" y="83" as="geometry" />
+        </mxCell>
+        <mxCell id="fork4" parent="lane4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="202" width="13" x="496" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_std" parent="lane4" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Standard Retrieval Metrics&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Top-1/5/10, P@5, R@5/10, mAP, 95% CI&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="345" x="550" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_rob" parent="lane4" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Query-Side Robustness&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;8 Perturbations vs Clean Index (Retention%)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="345" x="550" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_eff" parent="lane4" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Efficiency Profiling&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Extract ms, Query ms, RAM &amp;amp; VRAM MB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="345" x="550" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-9" edge="1" parent="lane4" source="join4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="996" y="129" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join4" parent="lane4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="202" width="13" x="941" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="export_viz" parent="lane4" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=1.6;fontColor=#0F172A;fontSize=11;" value="&lt;b&gt;Export &amp;amp; Visualize&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Generate CSVs, JSON,&lt;br&gt;Bar Charts &amp;amp; Top-5 Grids&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="230" x="996" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="art_res" parent="lane4" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.4;fontColor=#451A03;fontSize=11;" value="&lt;i&gt;&lt;b&gt;Results &amp;amp; Saved&lt;/b&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="92" width="205" x="1268" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="end_node" parent="lane4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="1505" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="end_inner" parent="end_node" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="7" y="7" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_end" parent="lane4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontColor=#334155;" value="End" vertex="1">
+          <mxGeometry height="24" width="48" x="1498" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-1" edge="1" parent="lane4" source="ev_std" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" x="-0.0909" as="geometry">
+            <mxPoint x="506" y="66" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-2" edge="1" parent="lane4" source="ev_rob" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.874;entryY=0.55;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;endArrow=none;endFill=0;" target="fork4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-3" edge="1" parent="lane4" source="ev_eff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.791;entryY=0.913;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;endArrow=none;endFill=0;" target="fork4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-6" edge="1" parent="lane4" source="ev_std" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.167;entryY=0.189;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <mxPoint x="897.0000000000002" y="66" as="sourcePoint" />
+            <mxPoint x="940.829" y="66.17800000000011" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-7" edge="1" parent="lane4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.167;entryY=0.189;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <mxPoint x="895.17" y="138.5" as="sourcePoint" />
+            <mxPoint x="940.9989999999999" y="138.6780000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NMzglnTWkXwbxD_33QJy-8" edge="1" parent="lane4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.167;entryY=0.189;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <mxPoint x="895" y="211.5" as="sourcePoint" />
+            <mxPoint x="940.829" y="211.6780000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="load_ds" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="load_ds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dec_dedup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="dec_dedup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="md5_dedup" value="[true]">
+          <mxGeometry relative="1" y="-14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="md5_dedup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dec_mode" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="dec_dedup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.3;endArrow=block;endFill=1;fontColor=#475569;fontSize=11;labelBackgroundColor=#F8FAFC;exitX=0.5;exitY=1;" value="[false: keep raw records]">
+          <mxGeometry relative="1" x="0.0361" y="12" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="629" y="274" />
+              <mxPoint x="1005" y="274" />
+            </Array>
+            <mxPoint x="1005" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="dec_mode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="disjoint_split" value="[pilot / full]">
+          <mxGeometry relative="1" y="-14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_2" edge="1" parent="1" source="art_splits" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=0.74;exitY=1;entryX=0;entryY=0.5;" target="fork2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1465" y="352" />
+              <mxPoint x="278" y="352" />
+              <mxPoint x="278" y="484" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_hc_in" edge="1" parent="1" source="fork2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#0F766E;exitX=1;exitY=0.23;entryX=0;entryY=0.5;" target="reg_hc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_dp_in" edge="1" parent="1" source="fork2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#1D4ED8;exitX=1;exitY=0.77;entryX=0;entryY=0.5;" target="reg_deep" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_m5_m5b" edge="1" parent="1" source="m5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#B45309;strokeWidth=1.35;endArrow=open;endFill=0;strokeColor=#1D4ED8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m5b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_hc_out" edge="1" parent="1" source="reg_hc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#0F766E;exitX=1;exitY=0.5;entryX=0;entryY=0.23;" target="join2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_dp_out" edge="1" parent="1" source="reg_deep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#1D4ED8;exitX=1;exitY=0.5;entryX=0;entryY=0.77;" target="join2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2_3" edge="1" parent="1" source="join2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="dec_hsv" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1393" y="615" />
+              <mxPoint x="282" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_1" edge="1" parent="1" source="dec_hsv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;labelBackgroundColor=#F8FAFC;strokeColor=#1D4ED8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="train_hsv" value="[M1/M2 on Train]">
+          <mxGeometry relative="1" y="-14" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_bypass" edge="1" parent="1" source="dec_hsv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.3;endArrow=block;endFill=1;fontColor=#475569;fontSize=11;labelBackgroundColor=#F8FAFC;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="val_norm" value="[M3 LBP, frozen M4/M5: skip Train -&amp;gt; Val scores &amp;amp; direct Test]">
+          <mxGeometry relative="1" y="12" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="282" y="804" />
+              <mxPoint x="947" y="804" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_2" edge="1" parent="1" source="train_hsv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#1D4ED8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="val_norm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_3" edge="1" parent="1" source="val_norm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#1D4ED8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="val_alpha" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3_art" edge="1" parent="1" source="val_alpha" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#B45309;strokeWidth=1.35;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0.80;entryY=0;" target="art_fusion" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1465" y="686" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_4" edge="1" parent="1" source="art_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;entryX=0.48;entryY=0;" target="test_index" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1344" y="879" />
+              <mxPoint x="355" y="879" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_1" edge="1" parent="1" source="test_index" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;strokeColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fork4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4_res" edge="1" parent="1" source="export_viz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#B45309;strokeWidth=1.35;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="art_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4_end" edge="1" parent="1" source="art_res" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#C2410C;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="end_node" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

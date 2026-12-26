@@ -1,0 +1,88 @@
+@startuml cbir_pipeline_uml
+title act CBIR Experimental Pipeline (Handcrafted HSV/LBP vs Frozen CLIP/DINOv2 & Late Fusion)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ActivityBorderColor #1E3A8A
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam PartitionBorderColor #64748B
+skinparam PartitionBackgroundColor #F8FAFC
+skinparam ArrowColor #0F172A
+
+|1. Data Ingestion & Disjoint Splitting|
+start
+:Load Datasets & Config
+YAML + .env HF Token
+4 Benchmarks (HF + Tar);
+note right
+  <<datastore>> Local Cache
+  A:\System_libSave
+  huggingface/ & kth_tips2b/
+end note
+
+if (deduplicate_exact == true?) then ([true])
+  :MD5 Exact Dedup
+  Clean RGB -> MD5 Hash
+  Drop Duplicate Images;
+else ([false])
+endif
+
+:Disjoint Identity Split (RUN_MODE: pilot | full)
+>=4 imgs/ID; seed=42
+50% Train | 25% Val | 25% Test
+Per-Split 30% Query / 70% Gallery;
+
+|2. Parallel Feature Extraction|
+fork
+  :Handcrafted Extractors (CPU)
+  * M1: HSV Global (256x256, 18x8x8 -> 1,152-D L1)
+  * M2: HSV Spatial 2x2 (4 grid cells -> 4,608-D L1)
+  * M3: Uniform LBP (Gray, P=16, R=2 -> 18-D L1);
+fork again
+  :Frozen Vision Foundation Models (GPU, no fine-tuning)
+  * M4: CLIP ViT-B/32 (512-D L2-norm)
+  * M5: DINOv2 ViT-B/14 CLS (768-D L2-norm)
+  * M5b: DINOv2 MeanPatch (<<ablation>> shared backbone, 768-D L2);
+end fork
+
+|3. Calibration & Fusion Tuning|
+if (Feature family?) then ([M1 / M2 HSV])
+  :Train HSV Calibration
+  Sweep Bins (8x4x4, 12x6x6, 18x8x8)
+  & 5 Hist Metrics -> Select Best;
+else ([M3 LBP, frozen M4 CLIP & M5 DINOv2])
+  :Skip Train Calibration
+  (Frozen models proceed to Val & direct Test);
+endif
+
+:Val Score Normalization
+Fit z-score (mu, sigma) strictly on Val
+for Base (M1) & Deep (M4/M5);
+
+:Val Alpha Grid Search
+21 steps alpha in [0.00, 1.00]
+Argmax Val mAP (M6, M7);
+note right
+  <<artifact>> Frozen Calibration & Fusion Spec
+  A:\System_libSave\OutModel\cbir_artifacts\*.json
+end note
+
+|4. Frozen Evaluation, Robustness & Export|
+:Held-out Test Indexing
+NumPy Hist + FAISS IndexFlatIP
+Exact Search (M1..M5b, M6, M7);
+
+fork
+  :Standard Retrieval Metrics
+  Top-1/5/10, P@5, R@5/10, mAP, 95% CI;
+fork again
+  :Query-Side Robustness
+  8 Perturbations vs Clean Index (Retention%);
+fork again
+  :Efficiency Profiling
+  Extract ms, Query ms, RAM & VRAM MB;
+end fork
+
+:Export & Visualize
+CSV, experiment_report.json, figures/*.png;
+stop
+@enduml

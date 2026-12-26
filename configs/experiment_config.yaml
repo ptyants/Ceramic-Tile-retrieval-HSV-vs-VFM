@@ -1,0 +1,182 @@
+paths:
+  hf_home: "A:\\System_libSave\\huggingface"
+  external_data_dir: "A:\\System_libSave"
+  out_model_dir: "A:\\System_libSave\\OutModel"
+  artifact_subdir: "cbir_artifacts"
+  output_dir: "outputs"
+  env_file: ".env"
+  hf_token_env_key: "huggingfaceAccessToken"
+
+experiment:
+  run_mode: "full"           # "pilot" (reduced subset for pipeline verification) or "full"
+  seed: 42
+  device: "auto"             # "auto", "cuda", or "cpu"
+  batch_size: 32
+  num_workers: 0             # Windows-safe default; increase if using multi-worker DataLoader
+  pilot_max_identities: 32   # Per dataset in pilot mode (~16 train / 8 val / 8 test)
+  pilot_max_images_per_id: 10
+  full_max_identities: null  # null = use all qualifying identities
+  full_max_images_per_id: null
+
+splits:
+  train_ratio: 0.50
+  val_ratio: 0.25
+  test_ratio: 0.25
+  query_ratio: 0.30
+  min_images_per_id: 4       # Ensures >= 1 query and >= 3 gallery (or >=2 gallery) after split
+  deduplicate_exact: true
+
+datasets:
+  dtd:
+    enabled: true
+    source: "huggingface"
+    repo_id: "tanganke/dtd"
+    domain: "texture_surface"
+    display_name: "DTD (Describable Textures)"
+    identity_col: "label"
+    image_col: "image"
+    splits_to_combine: ["train", "test"]
+    stratify_col: null
+
+  kth_tips2b:
+    enabled: true
+    source: "url_tar"
+    url: "https://www.csc.kth.se/cvap/databases/kth-tips/kth-tips2-b_col_200x200.tar"
+    local_subdir: "kth_tips2b"
+    domain: "material_fabric"
+    display_name: "KTH-TIPS2-b (Physical Materials & Fabrics)"
+    identity_col: "sample_id"
+    stratify_col: "material"
+
+  deepfashion_inshop:
+    enabled: true
+    source: "huggingface"
+    repo_id: "Marqo/deepfashion-inshop"
+    domain: "fashion_textile"
+    display_name: "DeepFashion In-Shop"
+    identity_col: "item_ID"
+    identity_regex: "^(.+_id_\\d+_\\d+)_"
+    image_col: "image"
+    splits_to_combine: ["data"]
+    stratify_col: "category2"
+
+  products10k:
+    enabled: true
+    source: "huggingface"
+    repo_id: "nyris/products10k-v1"
+    domain: "retail_packaging"
+    display_name: "Products-10K"
+    identity_col: "sku"
+    image_col: "image"
+    pilot_data_files: ["data/train-00000-of-00030.parquet"]
+    splits_to_combine: ["train", "test"]
+    stratify_col: null
+
+features:
+  hsv:
+    image_size: [256, 256]
+    global_bins: [18, 8, 8]
+    spatial_grid: [2, 2]
+    train_bin_candidates:
+      - [8, 4, 4]
+      - [12, 6, 6]
+      - [18, 8, 8]
+    train_metric_candidates:
+      - "bhattacharyya"
+      - "chi_square"
+      - "intersection"
+      - "correlation"
+      - "cosine"
+    default_metric: "bhattacharyya"
+
+  lbp:
+    image_size: [256, 256]
+    radius: 2
+    n_points: 16
+    method: "uniform"
+    metric: "chi_square"
+
+  clip:
+    model_id: "openai/clip-vit-base-patch32"
+    l2_normalize: true
+    metric: "cosine"
+
+  dinov2:
+    model_id: "facebook/dinov2-base"
+    pooling: "cls"           # "cls" or "mean_patch"
+    ablation_pooling: "mean_patch"
+    l2_normalize: true
+    metric: "cosine"
+
+fusion:
+  alpha_steps: 21            # 0.00 to 1.00 inclusive step 0.05
+  score_norm: "zscore"       # "zscore" or "minmax" fitted strictly on Val scores
+  pairs:
+    M6_HSV_CLIP:
+      base_method: "M1_HSV_Global"
+      deep_method: "M4_CLIP_ViTB32"
+    M7_HSV_DINOv2:
+      base_method: "M1_HSV_Global"
+      deep_method: "M5_DINOv2_ViTB14"
+
+evaluation:
+  k_values: [1, 5, 10]
+  primary_metric: "mAP"
+  bootstrap_samples: 500
+  qualitative_num_queries: 4
+  qualitative_top_k: 5
+  qualitative_methods:
+    - "M1_HSV_Global"
+    - "M4_CLIP_ViTB32"
+    - "M5_DINOv2_ViTB14"
+  chart_methods:
+    - "M1_HSV_Global"
+    - "M2_HSV_Spatial"
+    - "M3_LBP"
+    - "M4_CLIP_ViTB32"
+    - "M5_DINOv2_ViTB14"
+    - "M6_HSV_CLIP"
+    - "M7_HSV_DINOv2"
+
+robustness:
+  enabled: true
+  max_queries_eval: 50       # Optional cap for robustness evaluation; null for all test queries
+  transforms:
+    - name: "brightness_up"
+      type: "brightness"
+      param: 1.35
+      label: "Brightness +35%"
+    - name: "brightness_down"
+      type: "brightness"
+      param: 0.65
+      label: "Brightness -35%"
+    - name: "rotate_15"
+      type: "rotation"
+      param: 15
+      label: "Rotation 15 deg"
+    - name: "rotate_30"
+      type: "rotation"
+      param: 30
+      label: "Rotation 30 deg"
+    - name: "rotate_45"
+      type: "rotation"
+      param: 45
+      label: "Rotation 45 deg"
+    - name: "crop_70"
+      type: "center_crop"
+      param: 0.70
+      label: "Center Crop 70%"
+    - name: "scale_50"
+      type: "scale"
+      param: 0.50
+      label: "Scale 0.5x"
+    - name: "blur_15"
+      type: "gaussian_blur"
+      param: 1.5
+      label: "Gaussian Blur sigma=1.5"
+
+efficiency:
+  warmup_images: 8
+  max_benchmark_images: 64
+  query_sample_size: 16
+  latency_repeats: 5
